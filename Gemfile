@@ -9,6 +9,7 @@ gem 'bootsnap', '>= 1.4.4', require: false
 gem 'connection_pool', '< 4'
 gem 'discordrb', git: 'https://github.com/shardlab/discordrb.git', ref: 'main'
 gem 'dotenv-rails'
+gem 'json', '< 3'
 gem 'pagy'
 gem 'pg', '~> 1.7'
 gem 'puma', '~> 7.2'
