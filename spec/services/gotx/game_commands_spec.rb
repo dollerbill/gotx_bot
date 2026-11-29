@@ -6,7 +6,7 @@ RSpec.describe Gotx::GameCommands do
   describe '.search_results' do
     subject { described_class.search_results('grandia') }
 
-    before { allow(Scrapers::ScreenscraperSearch).to receive(:call).with('name' => 'grandia').and_return(results) }
+    before { allow(Scrapers::ScreenscraperSearch).to receive(:call).with({ 'name' => 'grandia' }).and_return(results) }
 
     context 'when games are found' do
       let(:results) do
@@ -30,6 +30,19 @@ RSpec.describe Gotx::GameCommands do
 
       it 'returns the not found message' do
         expect(subject).to eq('No ScreenScraper games found for grandia.')
+      end
+    end
+
+    context 'when a system is given' do
+      subject { described_class.search_results('grandia', 57) }
+
+      let(:results) { [] }
+
+      before { allow(Scrapers::ScreenscraperSearch).to receive(:call).with({ 'name' => 'grandia', 'system' => 57 }).and_return(results) }
+
+      it 'passes the system to the search' do
+        subject
+        expect(Scrapers::ScreenscraperSearch).to have_received(:call).with({ 'name' => 'grandia', 'system' => 57 })
       end
     end
   end

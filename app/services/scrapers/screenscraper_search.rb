@@ -4,11 +4,24 @@ module Scrapers
   class ScreenscraperSearch < Screenscraper
     SEARCH_URL = 'https://www.screenscraper.fr/api2/jeuRecherche.php'
     MAX_RESULTS = 10
+    READ_TIMEOUT = 90
+    SYSTEMS = YAML.load_file(Rails.root.join('config/screenscraper_systems.yml')).freeze
+    MAX_CHOICES = 25
+
+    def self.systems_matching(query)
+      query = query.to_s.downcase
+      SYSTEMS.select { |_, names| names.any? { |name| name.downcase.include?(query) } }
+             .first(MAX_CHOICES)
+             .map { |id, names| { name: names.first, value: id } }
+    end
 
     private
 
     def url
-      @url ||= URI("#{SEARCH_URL}?#{credential_params}&#{URI.encode_www_form(recherche: atts['name'])}")
+      @url ||= begin
+        params = { recherche: atts['name'], systemeid: atts['system'] }.compact
+        URI("#{SEARCH_URL}?#{credential_params}&#{URI.encode_www_form(params)}")
+      end
     end
 
     def parse_response(response)
