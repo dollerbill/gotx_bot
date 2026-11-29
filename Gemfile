@@ -9,8 +9,9 @@ gem 'bootsnap', '>= 1.4.4', require: false
 gem 'connection_pool', '< 4'
 gem 'discordrb', git: 'https://github.com/shardlab/discordrb.git', ref: 'main'
 gem 'dotenv-rails'
+gem 'json', '< 3'
 gem 'pagy'
-gem 'pg', '~> 1.6'
+gem 'pg', '~> 1.7'
 gem 'puma', '~> 7.2'
 gem 'rack-attack'
 gem 'rails', '~> 8.0.5'
@@ -35,7 +36,7 @@ end
 
 group :development do
   gem 'annotate'
-  gem 'listen', '~> 3.3'
+  gem 'listen', '~> 3.10'
   gem 'rubocop', require: false
   gem 'spring'
   gem 'whenever', require: false
