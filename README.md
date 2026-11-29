@@ -15,4 +15,5 @@ A simple discord bot to handle Game of the X operations.
 8. `/redeem_points` - Redeem GotX points.
 9. `/streak` - Check your GotM completion streak.
 10. `/goty_games` - Returns the list of current GotY games.
-11. `/rpg_achievements` - Mark a member's current RPGotQ completion as 100% achievements (admin only).
+11. `/rpg_achievements` - Mark a member's current RPGotQ completion as 100% achievements.
+12. `/search` - Search ScreenScraper for a game's ID by name.
