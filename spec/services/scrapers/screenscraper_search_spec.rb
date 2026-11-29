@@ -3,6 +3,20 @@
 require 'rails_helper'
 
 RSpec.describe Scrapers::ScreenscraperSearch do
+  describe '.systems_matching' do
+    it 'matches systems by any of their names, case-insensitively' do
+      expect(described_class.systems_matching('snes')).to include({ name: 'Super Nintendo', value: 4 })
+    end
+
+    it 'returns at most MAX_CHOICES choices' do
+      expect(described_class.systems_matching('').size).to eq(described_class::MAX_CHOICES)
+    end
+
+    it 'returns no choices when nothing matches' do
+      expect(described_class.systems_matching('zzzz')).to eq([])
+    end
+  end
+
   describe 'call' do
     let(:body) { File.read(Rails.root.join('spec', 'fixtures', 'screenscraper_search_grandia.json')) }
     let(:atts) { { 'name' => 'grandia' } }
@@ -34,6 +48,16 @@ RSpec.describe Scrapers::ScreenscraperSearch do
     it 'searches by the encoded name' do
       expect(http).to receive(:get).with(a_string_including('jeuRecherche.php', 'recherche=final+fantasy')).and_return(http_response)
       described_class.('name' => 'final fantasy')
+    end
+
+    it 'filters by system when one is given' do
+      expect(http).to receive(:get).with(a_string_including('recherche=grandia', 'systemeid=57')).and_return(http_response)
+      described_class.('name' => 'grandia', 'system' => 57)
+    end
+
+    it 'omits the system filter when none is given' do
+      expect(http).to receive(:get).with(satisfy { |uri| !uri.include?('systemeid') }).and_return(http_response)
+      results
     end
 
     context 'when no games are found' do

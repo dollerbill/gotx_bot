@@ -6,6 +6,7 @@ module Scrapers
     class ApiUnavailable < StandardError; end
 
     BASE_URL = 'https://www.screenscraper.fr/api2/jeuInfos.php'
+    READ_TIMEOUT = 10
 
     attr_reader :atts, :game
 
@@ -27,8 +28,7 @@ module Scrapers
       http = Net::HTTP.new(url.host, url.port)
       http.use_ssl = true
       http.open_timeout = 5
-      http.read_timeout = 10
-
+      http.read_timeout = self.class::READ_TIMEOUT
       response = http.get(url.request_uri)
       raise ApiUnavailable, "Screenscraper returned HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
 

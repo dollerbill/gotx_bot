@@ -7,7 +7,7 @@ RSpec.describe 'Games', type: :request do
 
   let(:game)   { create(:game) }
   let!(:games) { [game] }
-  let!(:rapid)  { create(:user, id: 12) }
+  let!(:rapid) { create(:user, id: 12) }
 
   describe 'GET /index' do
     subject { get games_path }

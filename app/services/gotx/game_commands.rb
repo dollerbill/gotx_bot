@@ -132,15 +132,19 @@ module Gotx
 
     application_command(:search) do |event|
       event.defer(ephemeral: true)
-      event.edit_response(content: search_results(event.options['name']))
+      event.edit_response(content: search_results(event.options['name'], event.options['system']))
     rescue StandardError => e
       Sentry.capture_exception(e) unless e.is_a?(::Scrapers::Screenscraper::ApiUnavailable)
       key = e.is_a?(::Scrapers::Screenscraper::ApiUnavailable) ? 'search.unavailable' : 'search.error'
       event.edit_response(content: I18n.t(key))
     end
 
-    def self.search_results(name)
-      results = ::Scrapers::ScreenscraperSearch.('name' => name)
+    autocomplete(:system, command_name: :search) do |event|
+      event.respond(choices: ::Scrapers::ScreenscraperSearch.systems_matching(event.options['system']))
+    end
+
+    def self.search_results(name, system = nil)
+      results = ::Scrapers::ScreenscraperSearch.({ 'name' => name, 'system' => system }.compact)
       return I18n.t('search.none', search: name) if results.empty?
 
       response = "**ScreenScraper results for #{name}:**\n"
