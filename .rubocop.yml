@@ -1,5 +1,5 @@
 AllCops:
-  TargetRubyVersion: 3.3.6
+  TargetRubyVersion: 3.4
   Exclude:
     - 'db/**/*.rb'
     - 'bin/*'
